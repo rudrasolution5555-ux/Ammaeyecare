@@ -127,11 +127,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const prefDate = document.getElementById('preferredDate').value.trim();
 
             const branchNumbers = {
-                'Kokapet Branch': '919848000001',
-                'LB Nagar Branch': '919848000002'
+                'Kokapet Branch': '919000246244',
+                'LB Nagar Branch': '919246446244'
             };
 
-            const targetPhone = branchNumbers[branch] || '919848000001';
+            const targetPhone = branchNumbers[branch] || '919000246244';
 
             let message = `Hello Amma Eye Care Hospital, I would like to book an appointment.%0A%0A`;
             message += `*Patient Name:* ${encodeURIComponent(name)}%0A`;
