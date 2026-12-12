@@ -580,9 +580,15 @@
                 </p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="relative">
+                <button id="docPrev" type="button" aria-label="Previous doctors" class="hidden sm:flex absolute top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg border border-slate-200 items-center justify-center text-brand-600 hover:bg-brand-600 hover:text-white transition disabled:opacity-0 disabled:pointer-events-none -left-4 lg:-left-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+                <button id="docNext" type="button" aria-label="Next doctors" class="hidden sm:flex absolute top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white shadow-lg border border-slate-200 items-center justify-center text-brand-600 hover:bg-brand-600 hover:text-white transition disabled:opacity-0 disabled:pointer-events-none -right-4 lg:-right-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+                <div id="docFadeL" class="pointer-events-none absolute left-0 top-0 bottom-0 w-6 sm:w-12 z-[5] bg-gradient-to-r from-white to-transparent transition-opacity opacity-0"></div>
+                <div id="docFadeR" class="pointer-events-none absolute right-0 top-0 bottom-0 w-6 sm:w-12 z-[5] bg-gradient-to-l from-white to-transparent transition-opacity"></div>
+                <div id="doctorsScroller" role="region" aria-label="Our doctors" tabindex="0" class="flex gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pt-3 pb-6 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+
                 <!-- Dr. Rohini Pothireddy -->
-                <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col hover:shadow-lg transition">
+                <div data-doc class="snap-start shrink-0 w-[78%] max-w-[300px] sm:w-72 sm:max-w-none bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
                     <div class="aspect-square bg-slate-100 relative overflow-hidden">
                         <img src="images/dr-rohini-pothireddy.jpg" alt="Dr. Rohini Pothireddy" class="w-full h-full object-cover object-top">
                     </div>
@@ -605,7 +611,7 @@
                 </div>
 
                 <!-- Dr. Pamba Venkateswarlu -->
-                <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col hover:shadow-lg transition">
+                <div data-doc class="snap-start shrink-0 w-[78%] max-w-[300px] sm:w-72 sm:max-w-none bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
                     <div class="aspect-square bg-gradient-to-b from-blue-50/70 to-slate-100 relative overflow-hidden pt-3">
                         <img src="images/dr.pamba.webp" alt="Dr. Pamba Venkateswarlu" class="w-full h-full object-contain object-bottom">
                     </div>
@@ -628,7 +634,7 @@
                 </div>
 
                 <!-- Dr. C Omana Reddy -->
-                <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col hover:shadow-lg transition">
+                <div data-doc class="snap-start shrink-0 w-[78%] max-w-[300px] sm:w-72 sm:max-w-none bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
                     <div class="aspect-square bg-gradient-to-b from-blue-50/70 to-slate-100 relative overflow-hidden pt-3">
                         <img src="images/dr.omana.webp" alt="Dr. C Omana Reddy" class="w-full h-full object-contain object-bottom">
                     </div>
@@ -651,7 +657,7 @@
                 </div>
 
                 <!-- Dr. Sai Rupa Sree P -->
-                <div class="bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col hover:shadow-lg transition">
+                <div data-doc class="snap-start shrink-0 w-[78%] max-w-[300px] sm:w-72 sm:max-w-none bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
                     <div class="aspect-square bg-gradient-to-b from-blue-50/70 to-slate-100 relative overflow-hidden pt-3">
                         <img src="images/dr.sai-rupa-image.webp" alt="Dr. Sai Rupa Sree P" class="w-full h-full object-contain object-bottom">
                     </div>
@@ -672,9 +678,107 @@
                         </div>
                     </div>
                 </div>
+
+                
+                <!-- Dr. Yelampalle Sushmitha -->
+                <div data-doc class="snap-start shrink-0 w-[78%] max-w-[300px] sm:w-72 sm:max-w-none bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <!-- Photo placeholder. When her photo is ready, replace the SVG below with:
+                         <img src="images/dr.sushmitha.webp" alt="Dr. Yelampalle Sushmitha" class="w-full h-full object-contain object-bottom"> -->
+                    <div class="aspect-square bg-gradient-to-b from-blue-50/70 to-slate-100 relative overflow-hidden flex items-end justify-center">
+                        <svg viewBox="0 0 120 120" class="w-3/4 h-3/4 text-slate-300" fill="currentColor" role="img" aria-label="Photo of Dr. Yelampalle Sushmitha coming soon"><circle cx="60" cy="40" r="22"/><path d="M14 120c0-26 20-46 46-46s46 20 46 46z"/></svg>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                        <div>
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-700 bg-brand-100/80 px-2.5 py-1 rounded-md mb-2">
+                                Consultant Ophthalmologist
+                            </span>
+                            <h3 class="font-heading font-extrabold text-lg text-slate-900">Dr. Yelampalle Sushmitha</h3>
+                            <p class="text-xs font-semibold text-accent-600 mt-0.5">MBBS, DNB (Ophthalmology)</p>
+                            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+                                4+ years in clinical ophthalmology, focusing on cataract, medical retina and glaucoma, paediatric eye care, and geriatric ophthalmology.
+                            </p>
+                            <dl class="mt-3 space-y-1.5 text-xs text-slate-600">
+                                <div><dt class="inline font-semibold text-slate-800">Languages:</dt> <dd class="inline">English, Telugu, Hindi</dd></div>
+                                <div><dt class="inline font-semibold text-slate-800">Kokapet Branch:</dt> <dd class="inline">Mon&ndash;Sat 5:00 PM &ndash; 8:00 PM, Sun 10:00 AM &ndash; 1:00 PM</dd></div>
+                            </dl>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500">
+                            <span>Kokapet Branch</span>
+                            <a href="#appointment" class="text-brand-600 hover:underline">Book Visit →</a>
+                        </div>
+                    </div>
+                </div>
             </div>
+            </div>
+            <p class="sm:hidden text-center text-xs font-medium text-slate-400 mt-1">Swipe to meet all our doctors &rarr;</p>
         </div>
     </section>
+
+    <script>
+    (function () {
+        var sc = document.getElementById('doctorsScroller');
+        if (!sc) return;
+        var prev = document.getElementById('docPrev'), next = document.getElementById('docNext');
+        var fl = document.getElementById('docFadeL'), fr = document.getElementById('docFadeR');
+        var DELAY = 3000;            // time between automatic moves (milliseconds)
+        var paused = false, visible = false, resumeTimer = null;
+
+        function step() {
+            var c = sc.querySelector('[data-doc]');
+            return c ? c.getBoundingClientRect().width + 20 : 300;
+        }
+        function update() {
+            var max = sc.scrollWidth - sc.clientWidth - 2;
+            var atStart = sc.scrollLeft <= 2, atEnd = sc.scrollLeft >= max;
+            prev.disabled = atStart; next.disabled = atEnd;
+            fl.classList.toggle('opacity-0', atStart);
+            fr.classList.toggle('opacity-0', atEnd);
+        }
+        function advance() {
+            var max = sc.scrollWidth - sc.clientWidth - 2;
+            if (sc.scrollLeft >= max) {
+                sc.scrollTo({ left: 0, behavior: 'smooth' });   // loop back to the first doctor
+            } else {
+                sc.scrollBy({ left: step(), behavior: 'smooth' });
+            }
+        }
+        function pause(ms) {
+            paused = true;
+            clearTimeout(resumeTimer);
+            if (ms) resumeTimer = setTimeout(function () { paused = false; }, ms);
+        }
+
+        prev.addEventListener('click', function () { sc.scrollBy({ left: -step(), behavior: 'smooth' }); pause(6000); });
+        next.addEventListener('click', function () { sc.scrollBy({ left: step(), behavior: 'smooth' }); pause(6000); });
+        sc.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+
+        // Pause while the visitor is hovering, touching or focusing the row
+        sc.addEventListener('mouseenter', function () { pause(0); });
+        sc.addEventListener('mouseleave', function () { pause(1500); });
+        sc.addEventListener('touchstart', function () { pause(0); }, { passive: true });
+        sc.addEventListener('touchend', function () { pause(5000); }, { passive: true });
+        sc.addEventListener('focusin', function () { pause(0); });
+        sc.addEventListener('focusout', function () { pause(1500); });
+
+        // Only auto-scroll while the doctors section is on screen and the tab is open
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                visible = entries[0].isIntersecting;
+            }, { threshold: 0.25 }).observe(sc);
+        } else {
+            visible = true;
+        }
+
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce) {
+            setInterval(function () {
+                if (!paused && visible && !document.hidden) advance();
+            }, DELAY);
+        }
+        update();
+    })();
+    </script>
 
     <!-- Cashless Insurance Partners Section -->
     <section id="insurance" class="reveal py-16 lg:py-20 bg-brand-700 text-white">
